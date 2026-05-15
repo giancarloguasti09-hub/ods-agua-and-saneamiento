@@ -1,0 +1,145 @@
+/* Reset básico para eliminar márgenes por defecto */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa; /* Fondo gris muy claro */
+}
+
+/* --- Barra de Navegación --- */
+.navbar {
+    background-color: #212529; /* Gris oscuro / negro */
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+.navbar .logo {
+    font-size: 22px;
+    margin-right: 40px;
+}
+
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.navbar .nav-links a {
+    color: #adb5bd;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.navbar .nav-links a:hover {
+    color: white;
+}
+
+/* --- Galería --- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Crea 3 columnas iguales */
+    gap: 20px; /* Espacio entre imágenes */
+    max-width: 1200px;
+    margin: 40px auto; /* Centra la galería */
+    padding: 0 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; /* Evita que las imágenes se deformen */
+    border: 5px solid #333; /* Borde oscuro y grueso de la captura */
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto al pasar el mouse */
+.gallery img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+
+/* --- Modal (Ventana Emergente) --- */
+.modal {
+    display: none; /* Oculto inicialmente */
+    position: fixed;
+    z-index: 1000;
+    padding-top: 30px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.85); /* Fondo oscuro semitransparente */
+}
+
+.modal-header {
+    width: 80%;
+    max-width: 900px;
+    margin: 0 auto 10px auto;
+    text-align: right;
+    position: relative;
+}
+
+#leyenda {
+    color: #666;
+    font-size: 14px;
+}
+
+.cerrar {
+    position: absolute;
+    right: 0;
+    top: -30px;
+    color: #f1f1f1;
+    font-size: 30px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.cerrar:hover {
+    color: #bbb;
+}
+
+.modal-contenido {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 900px;
+    border: 3px solid #444; /* Borde de la imagen ampliada */
+}
+
+/* --- Pie de Página --- */
+.footer {
+    text-align: center;
+    padding: 15px;
+    background-color: white;
+    color: #555;
+    font-size: 13px;
+    border-top: 1px solid #ddd;
+    margin-top: 40px;
+}
+
+.footer a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+/* --- Diseño Responsivo --- */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en Tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery {
+        grid-template-columns: 1fr; /* 1 columna en Celulares */
+        .navbar .nav-links { display: none; } /* Ocultar menú en móvil para simplificar */
+    }
+}
